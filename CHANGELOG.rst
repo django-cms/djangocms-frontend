@@ -2,6 +2,13 @@
 Changelog
 =========
 
+Unreleased
+==========
+
+* fix: Title widget and checkboxes stretched over two lines with Django 6.1, plugin forms now use Django's own fieldset template by @fsbraun in https://github.com/django-cms/djangocms-frontend/pull/415
+* fix: Tab panels were keyboard-focusable instead of their fields, and the plugin id wrapped below the tabs by @fsbraun in https://github.com/django-cms/djangocms-frontend/pull/415
+
+
 2.5.3 (2026-10-22)
 ==================
 

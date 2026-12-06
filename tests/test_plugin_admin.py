@@ -2,6 +2,7 @@ from cms.api import add_plugin
 from cms.test_utils.testcases import CMSTestCase
 from cms.utils.urlutils import admin_reverse
 from django.contrib.admin.helpers import Fieldset
+from django.urls import NoReverseMatch
 
 from djangocms_frontend.contrib.accordion.cms_plugins import AccordionItemPlugin
 from djangocms_frontend.contrib.accordion.forms import AccordionItemForm
@@ -25,8 +26,12 @@ class PluginAdminFormTestCase(TestFixture, CMSTestCase):
         )
         plugin.initialize_from_form(AccordionItemForm).save()
 
+        try:
+            url = admin_reverse("cms_placeholder_edit_plugin", args=[plugin.pk])
+        except NoReverseMatch:  # django CMS 3.x
+            url = admin_reverse("cms_page_edit_plugin", args=[plugin.pk])
         with self.login_user_context(self.superuser):
-            response = self.client.get(admin_reverse("cms_placeholder_edit_plugin", args=[plugin.pk]))
+            response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         content = response.content.decode()
 
