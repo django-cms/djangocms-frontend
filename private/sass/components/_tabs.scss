@@ -5,15 +5,23 @@
     margin-bottom: 20px;
 }
 
+// Row of the tab buttons with the plugin id at its inline end
+.djangocms-frontend.tab-header {
+    display: flex;
+    align-items: flex-start;
+    &:not(:has(> ul > li:nth-child(2))) {
+        // Hide single tab
+        display: none;
+    }
+}
+
 form ul.djangocms-frontend.nav.nav-pills {
     margin: 0  !important;
     padding: 0;
     display: flex;
+    flex: 1 1 auto;
     flex-wrap: wrap;
-    &:not(:has(> li:nth-child(2))) {
-        // Hide single tab
-        display: none;
-    }
+    min-width: 0;
     .nav-item {
         display: inline-block;
         margin-inline-start: 0;
@@ -98,12 +106,14 @@ body:not(.djangocms-admin-style) ul.djangocms-frontend.nav-tabs + div.tab-conten
 }
 
 div.tab-pk {
-    align-self: center;
+    flex: 0 0 auto;
     color: var(--dca-gray-darker, $body-fg);
     font-size: 80%;
+    // Vertically centered on the first row of tab buttons
+    line-height: $nav-pills-height;
     margin-inline-start: auto;
+    padding-inline-start: 1em;
     margin-bottom: 14px;
-    display: inline-block;
 }
 
 .djangocms-admin-style .colM ul.nav:not(.object-tools):not(.messagelist) {

@@ -1,5 +1,5 @@
 {% extends "admin/cms/page/plugin/change_form.html" %}
-{% load static i18n %}
+{% load static i18n frontend %}
 {% block extrahead %}
     <link rel="stylesheet" href="{% static 'djangocms_frontend/css/base.css' %}"/>
     <script src="{% static 'djangocms_frontend/js/base.js' %}"></script>
@@ -12,6 +12,7 @@
 {% block field_sets %}
   <div class="djangocms-frontend
     {% block custom_class %}{% endblock %}" data-static="{% get_static_prefix %}">
+    <div class="djangocms-frontend tab-header">
     <ul class="djangocms-frontend nav nav-pills" role="tablist" aria-label="{% translate 'Plugin settings' %}">
       {% for fieldset in adminform %}
         {% if forloop.counter == 1 or "collapse" in fieldset.classes %}
@@ -35,13 +36,14 @@
   {% if original %}
       <div class="tab-pk">{{ original.pk|safe }}</div>
   {% endif %}
+  </div>
   <div class="djangocms-frontend tab-content">
     {% for fieldset in adminform %}
       {% if forloop.counter == 1 or "collapse" in fieldset.classes %}
         {% if forloop.counter != 1 %}</div>{% endif %}
         <div class="tab-pane fade" id="tab-{{ forloop.counter }}" role="tabpanel" aria-labelledby="lnk-{{ forloop.counter }}">
       {% endif %}
-      {% include "djangocms_frontend/admin/includes/fieldset.html" %}
+      {% include "admin/includes/fieldset.html" with fieldset=fieldset|uncollapsed heading_level=2 prefix="fieldset" id_prefix=0 id_suffix=forloop.counter0 %}
     {% endfor %}{# djlint:off #}</div>
   </div>
     </div>{# djlint:on #}
