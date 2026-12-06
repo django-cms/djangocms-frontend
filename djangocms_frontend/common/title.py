@@ -5,6 +5,8 @@ from entangled.forms import EntangledModelFormMixin
 
 
 class TitleWidget(forms.MultiWidget):  # lgtm [py/missing-call-to-init]
+    template_name = "djangocms_frontend/admin/widgets/title.html"
+
     def __init__(self, *args, **kwargs):
         kwargs.setdefault(
             "widgets",

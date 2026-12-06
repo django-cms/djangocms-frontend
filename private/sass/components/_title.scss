@@ -1,16 +1,28 @@
-.djangocms-admin-style .form-row.field-plugin_title {
-    input[name="plugin_title_0"] {
-        margin-bottom: 0.5em !important;
+// Checkbox and text input of the title widget share one line, independent of
+// how the surrounding admin lays out label and field.
+.form-row.field-plugin_title .frontend-title-widget {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 0.75em;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 0.5em;
+
+    input[type="checkbox"] {
+        position: static;
+        flex: 0 0 auto;
+        margin: 0 !important;
     }
 
-    input[name="plugin_title_1"] {
-        width: calc(100% - 2em) !important;
-    }
-}
-
-body:not(.djangocms-admin-style) .form-row.field-plugin_title {
-    input[name="plugin_title_1"] {
-        width: calc(100% - 200px - 1em) !important;
-        margin-inline-start: 1em;
+    // Takes all the width the checkbox leaves; flex-shrink keeps it in the line
+    input[type="text"] {
+        flex: 1 1 0%;
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0;
+        max-width: none !important;
+        margin: 0;
     }
 }

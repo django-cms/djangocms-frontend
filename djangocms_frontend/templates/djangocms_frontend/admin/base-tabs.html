@@ -39,7 +39,7 @@
     {% for fieldset in adminform %}
       {% if forloop.counter == 1 or "collapse" in fieldset.classes %}
         {% if forloop.counter != 1 %}</div>{% endif %}
-        <div class="tab-pane fade" id="tab-{{ forloop.counter }}" role="tabpanel" aria-labelledby="lnk-{{ forloop.counter }}" tabindex="0">
+        <div class="tab-pane fade" id="tab-{{ forloop.counter }}" role="tabpanel" aria-labelledby="lnk-{{ forloop.counter }}">
       {% endif %}
       {% include "djangocms_frontend/admin/includes/fieldset.html" %}
     {% endfor %}{# djlint:off #}</div>
