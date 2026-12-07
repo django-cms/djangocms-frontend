@@ -131,6 +131,15 @@ def safe_caption(data):
     return data
 
 
+@register.filter
+def uncollapsed(fieldset):
+    """Removes the ``collapse`` class from an admin fieldset. The tabbed plugin admin uses it to mark
+    the start of a new tab, and Django's fieldset template must not render the fieldset collapsible."""
+    fieldset.classes = " ".join(cls for cls in fieldset.classes.split() if cls != "collapse")
+    fieldset.is_collapsible = False  # Django 5.1+: overrides the cached property
+    return fieldset
+
+
 @register.simple_tag(takes_context=True)
 def framework_info(context, item, as_json=True):
     """Retrieves framework_info for plugin either from existing plugin or from

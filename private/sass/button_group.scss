@@ -58,10 +58,6 @@ form .form-row div.frontend-button-group {
         color: $body-fg !important;
     }
 
-    input[property="text"] + label.btn-grp {
-        color: $body-fg !important;
-    }
-
     input[type="radio"]:checked + label.btn-grp,
     input[type="checkbox"]:checked + label.btn-grp {
         outline-color: $color-primary;
@@ -77,6 +73,7 @@ form .form-row div.frontend-button-group {
     input[property="text"]:checked + label.btn-grp,
     input[property="icon"]:checked + label.btn-grp {
         background: $color-secondary;
+        color: $nav-pills-color;
     }
 
     input[property="opacity"] + label.btn-grp {
