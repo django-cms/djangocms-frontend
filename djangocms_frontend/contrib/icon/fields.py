@@ -9,7 +9,7 @@ from django.utils.translation import gettext_lazy as _
 
 from djangocms_frontend.contrib.icon.conf import ICON_LIBRARIES, VENDOR_PATH
 
-#: CSS class names as emitted by the supported icon libraries: letters, digits, ``-`` and ``_``
+#: CSS class and library names as emitted by the supported icon libraries: letters, digits, ``-`` and ``_``
 ICON_CLASS_RE = re.compile(r"^[\w\s-]*$")
 
 #: Keys the universal icon picker stores for a selected icon
@@ -80,16 +80,17 @@ class IconPickerField(JSONField):
         """Only accept icon data the picker can produce and rebuild its HTML preview.
 
         The picker stores a JSON object with the icon's class names, text and library.
-        Class names are restricted to CSS class characters, all other values are plain
-        strings and the ``iconHtml`` preview is rebuilt from the validated values so no
-        attacker-supplied markup is ever stored.
+        Class and library names are restricted to CSS class characters, all other values
+        are plain strings and the ``iconHtml`` preview is rebuilt from the validated values
+        so no attacker-supplied markup is ever stored. Legacy djangocms-icon class strings
+        are converted to the same object shape.
         """
         value = super().clean(value)
         if value in self.empty_values:
-            return value
+            return None
         if isinstance(value, str):
             # Legacy djangocms_icon class string
-            return self._validate_class(value)
+            value = {"iconClass": value}
         if not isinstance(value, dict):
             raise ValidationError(self.error_messages["invalid_icon"], code="invalid_icon")
         icon = {}
@@ -102,7 +103,8 @@ class IconPickerField(JSONField):
             if not isinstance(item, str):
                 raise ValidationError(self.error_messages["invalid_icon"], code="invalid_icon")
             icon[key] = item
-        icon["iconClass"] = self._validate_class(icon["iconClass"])
+        for key in ("iconClass", "library", "libraryId", "libraryName"):
+            icon[key] = self._validate_class(icon[key])
         icon["iconHtml"] = str(get_icon_html(icon))
         icon["iconMarkup"] = escape(icon["iconHtml"])
         return icon

@@ -16,9 +16,9 @@
 <script>
     (function ($) {
         var selectElement = $('#{{ widget.attrs.id|safe }} select');
-        selectElement.val("{{ widget.library }}");
+        selectElement.val("{{ widget.library|escapejs }}");
         if (!selectElement.val()) {
-            selectElement.val("{{ icon_libraries.0.0 }}");
+            selectElement.val("{{ icon_libraries.0.0|escapejs }}");
         }
         function setIcon(jsonIconData) {
             if (jsonIconData && jsonIconData.iconHtml) {

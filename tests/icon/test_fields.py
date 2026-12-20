@@ -52,9 +52,18 @@ class IconPickerFieldTestCase(TestCase):
         with self.assertRaises(ValidationError):
             field.clean(json.dumps(["zi", "zi-airplane"]))
 
-    def test_legacy_class_string(self):
+    def test_library_payload_is_rejected(self):
         field = IconPickerField()
-        self.assertEqual(field.clean(json.dumps("fa fa-star")), "fa fa-star")
+        for key in ("library", "libraryId", "libraryName"):
+            with self.subTest(key=key), self.assertRaises(ValidationError):
+                field.clean(json.dumps({**icon_config["icon"], key: 'x"); alert(1); ("'}))
+
+    def test_legacy_class_string_is_converted(self):
+        field = IconPickerField()
+        cleaned = field.clean(json.dumps("fa fa-star"))
+        self.assertEqual(cleaned["iconClass"], "fa fa-star")
+        self.assertEqual(cleaned["library"], "")
+        self.assertEqual(cleaned["iconHtml"], '<i class="fa fa-star"></i>')
         with self.assertRaises(ValidationError):
             field.clean(json.dumps(XSS_CLASS))
 
@@ -62,6 +71,14 @@ class IconPickerFieldTestCase(TestCase):
         field = IconPickerField(required=False)
         self.assertIsNone(field.clean(""))
         self.assertIsNone(field.clean("null"))
+        self.assertIsNone(field.clean("[]"))
+        self.assertIsNone(field.clean("{}"))
+
+    def test_required_rejects_empty_containers(self):
+        field = IconPickerField()
+        for value in ("[]", "{}", "null"):
+            with self.subTest(value=value), self.assertRaises(ValidationError):
+                field.clean(value)
 
 
 class IconPickerWidgetTestCase(TestCase):
@@ -85,7 +102,13 @@ class IconPickerWidgetTestCase(TestCase):
 
     def test_preview_invalid_json(self):
         html = self.render("not json")
-        self.assertIn("icon-box", html)
+        self.assertIn('<div class="icon-box"></div>', html)
+        self.assertIn('<div class="empty-box">', html)
+        self.assertNotIn("not json", html.split("<input", 1)[0])
+
+    def test_library_is_js_escaped(self):
+        html = self.render(json.dumps({**icon_config["icon"], "library": 'x"); alert(1); ("'}))
+        self.assertNotIn('"); alert(1); ("', html.split("<script>", 1)[1])
 
 
 class IconFormTestCase(TestCase):
