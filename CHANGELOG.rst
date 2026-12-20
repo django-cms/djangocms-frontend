@@ -2,9 +2,10 @@
 Changelog
 =========
 
-Unreleased
-==========
+2.5.4 (2026-12-20)
+==================
 
+* fix: Stored XSS in the icon picker admin widget: icon data is now validated, the preview is rebuilt from the escaped icon class and text instead of the stored ``iconHtml``, and the ``icon`` template tag escapes its output. Reported by Nuryudi BREAKDOWN (@bakayaroww), see https://github.com/django-cms/djangocms-frontend/security/advisories/GHSA-hmfj-582m-768j
 * fix: Title widget and checkboxes stretched over two lines with Django 6.1, plugin forms now use Django's own fieldset template by @fsbraun in https://github.com/django-cms/djangocms-frontend/pull/415
 * fix: Tab panels were keyboard-focusable instead of their fields, and the plugin id wrapped below the tabs by @fsbraun in https://github.com/django-cms/djangocms-frontend/pull/415
 

@@ -1,7 +1,7 @@
 {% load i18n static %}<div{% if widget.attrs.id %} id="{{ widget.attrs.id|safe }}"{% endif %} class="frontend-icon-picker{% if widget.attrs.class %} {{ widget.attrs.class }}{% endif %}">
     <div class="icon-container">
         <div id="{{ widget.attrs.id|safe }}-preview" class="icon-preview">
-            <div class="icon-box">{{ widget.preview|safe }}</div>
+            <div class="icon-box">{{ widget.preview }}</div>
             <div class="empty-box{% if widget.preview %} hidden{% endif %}">{% translate "Click to add icon" %}</div>
         </div>
         {% if not widget.required %}<div class="icon-close-indicator"></div>{% endif %}
@@ -16,9 +16,9 @@
 <script>
     (function ($) {
         var selectElement = $('#{{ widget.attrs.id|safe }} select');
-        selectElement.val("{{ widget.library }}");
+        selectElement.val("{{ widget.library|escapejs }}");
         if (!selectElement.val()) {
-            selectElement.val("{{ icon_libraries.0.0 }}");
+            selectElement.val("{{ icon_libraries.0.0|escapejs }}");
         }
         function setIcon(jsonIconData) {
             if (jsonIconData && jsonIconData.iconHtml) {
