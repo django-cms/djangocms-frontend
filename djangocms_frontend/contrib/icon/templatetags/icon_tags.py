@@ -1,8 +1,8 @@
 from django import template
 from django.templatetags.static import static
-from django.utils.safestring import mark_safe
 
 from djangocms_frontend.contrib.icon.conf import ICON_LIBRARIES
+from djangocms_frontend.contrib.icon.fields import get_icon_html
 
 register = template.Library()
 
@@ -21,7 +21,5 @@ def add_css_for_icon(context, icon):
 @register.simple_tag(takes_context=True)
 def icon(context, icon):
     if icon:
-        icon_class = icon.get("iconClass", "")
-        icon_text = icon.get("iconText", "")
-        return mark_safe(f'<i class="{icon_class}">{icon_text}</i>')
+        return get_icon_html(icon)
     return ""
